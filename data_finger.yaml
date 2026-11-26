@@ -1,0 +1,48 @@
+# Konfigurasi dataset YOLO untuk deteksi JARI (finger detection).
+#
+# Struktur folder yang dibutuhkan:
+# dataset_finger/
+#   images/
+#     train/  ← gambar training (.jpg/.png)
+#     val/    ← gambar validasi (.jpg/.png)
+#   labels/
+#     train/  ← anotasi YOLO (.txt)
+#     val/    ← anotasi YOLO (.txt)
+#
+# Format anotasi YOLO (per baris di .txt):
+#   class_id  x_center  y_center  width  height
+#   (semua nilai ternormalisasi 0.0 – 1.0 relatif terhadap ukuran gambar)
+#
+# Cara dapat dataset:
+#   1. Roboflow Universe → cari "finger detection" → Export → YOLOv8
+#   2. Kaggle → "finger counting dataset"
+#   3. Buat sendiri: foto jari dengan variasi, lalu label dengan LabelImg / Roboflow
+
+path: ./dataset_finger
+train: images/train
+val:   images/val
+
+# Jumlah kelas
+nc: 5
+
+# Nama kelas (sesuaikan jika dataset Anda berbeda)
+names:
+  0: thumb       # ibu jari
+  1: index       # telunjuk
+  2: middle      # jari tengah
+  3: ring        # jari manis
+  4: pinky       # kelingking
+
+# ──────────────────────────────────────────────────────────
+# ALTERNATIF: Dataset berdasarkan jumlah jari yang terangkat
+# Ganti 'names' di atas dengan blok ini jika dataset Anda
+# menggunakan kelas berdasarkan hitungan jari:
+# ──────────────────────────────────────────────────────────
+# nc: 6
+# names:
+#   0: zero        # kepalan (0 jari)
+#   1: one         # 1 jari
+#   2: two         # 2 jari
+#   3: three       # 3 jari
+#   4: four        # 4 jari
+#   5: five        # 5 jari (open palm)
